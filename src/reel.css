@@ -1,0 +1,162 @@
+.reel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #0b090e;
+  color: #fff;
+}
+.reel-image,
+.reel-image::after,
+.reel-image img,
+.reel-image video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.reel-image {
+  z-index: -1;
+  animation: reel-dissolve 500ms ease-out both;
+}
+.reel-image img, .reel-image video {
+  object-fit: cover;
+  object-position: 67% 42%;
+}
+.reel-image::after {
+  content: "";
+  background:
+    linear-gradient(90deg, rgba(8,7,12,.94) 0%, rgba(10,8,15,.80) 29%, rgba(11,7,15,.16) 65%, transparent),
+    linear-gradient(0deg, rgba(6,5,9,.91), transparent 32%);
+}
+.reel-inner {
+  min-height: clamp(540px, 43vw, 720px);
+  padding-block: clamp(54px, 6vw, 102px) 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 34px;
+}
+.reel-copy {
+  max-width: min(56%, 640px);
+}
+.reel-copy .kicker {
+  color: #e4d8f8;
+  margin-bottom: 22px;
+}
+.reel-copy h1 {
+  font: 600 clamp(4.4rem, 7.25vw, 7.15rem)/.94 var(--sans);
+  letter-spacing: -.081em;
+}
+.reel-copy h1 em {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  color: #e5cafa;
+  letter-spacing: -.075em;
+}
+.reel-copy p {
+  margin: 23px 0;
+  max-width: 39ch;
+  color: #e7e1eb;
+  font-size: clamp(1rem, 1.24vw, 1.17rem);
+  line-height: 1.55;
+}
+.reel .btn, .head-cta {
+  border-radius: 32px;
+}
+.reel-copy .action-row {
+  gap: 10px;
+}
+.reel-secondary {
+  color: white;
+  background: #211b27bb;
+  border-color: #c2adc477;
+}
+.reel-secondary:hover, .reel-secondary:focus-visible {
+  border-color: #e9dcf5;
+  background: #342c3dde;
+}
+.reel-dock, .reel-credit, .reel-player {
+  display: flex;
+  align-items: center;
+}
+.reel-dock {
+  justify-content: space-between;
+  border-top: 1px solid #ffffff39;
+  padding-top: 17px;
+  gap: 15px;
+}
+.reel-credit {
+  gap: 12px;
+  border-radius: 4px;
+}
+.reel-credit img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #ffffff66;
+}
+.reel-credit small, .reel-credit strong {
+  display: block;
+}
+.reel-credit small, .reel-count {
+  color: #e1d7e8;
+  font: 600 .74rem/1.3 "Courier New", monospace;
+  letter-spacing: .08em;
+}
+.reel-credit small {text-transform: uppercase;}
+.reel-credit strong {
+  font: 500 1.15rem/1.3 var(--sans);
+  margin-top: 2px;
+}
+.reel-credit:is(:hover,:focus-visible) strong {text-decoration: underline; text-underline-offset: 3px;}
+.reel-player {gap: 6px;}
+.reel-count {margin-right: 8px; white-space: nowrap;}
+.reel-player button {
+  display: grid;
+  place-items: center;
+  width: 42px; height: 42px;
+  background: #151119c9;
+  border: 1px solid #ffffff70;
+  border-radius: 50%;
+  color: #fff;
+  transition: background .18s, border-color .18s;
+}
+.reel-player button:is(:hover,:focus-visible) {background: #51425c; border-color: #ebd7ff;}
+.reel-timeline {
+  display: flex;
+  gap: 3px;
+  height: 3px;
+}
+.reel-timeline span {flex: 1; background: #524753;}
+.reel-timeline i {display: block; height: 100%; background: #d5b8f2; transform-origin: left;}
+@keyframes reel-dissolve {from {opacity: .45;} to {opacity: 1;}}
+
+@media(max-width:768px) {
+  .reel-inner {min-height: 535px; padding-top: 61px;}
+  .reel-copy {max-width: 66%;}
+  .reel-copy h1 {font-size: clamp(3.25rem,8.5vw,4.4rem);}
+  .reel-image img,.reel-image video {object-position: 71% 38%;}
+}
+@media(max-width:620px) {
+  .reel {display: flex; flex-direction: column;}
+  .reel-image {position: relative; inset: auto; height: clamp(235px,67vw,330px); flex: none; z-index: 0;}
+  .reel-image::after {background: linear-gradient(0deg, #0b090e, transparent 35%);}
+  .reel-inner {position: relative; min-height: 0; padding-block: 0 19px; margin-top: -17px; gap: 24px;}
+  .reel-copy {max-width: 100%;}
+  .reel-copy .kicker {margin-bottom: 12px;}
+  .reel-copy h1 {font-size: clamp(3.05rem,12.8vw,4.6rem);}
+  .reel-copy p {margin: 15px 0 18px;}
+  .reel-copy .btn {padding-inline: 17px;}
+  .reel-dock {padding-top: 13px; gap: 8px;}
+  .reel-player {gap: 4px;}
+  .reel-count {display: none;}
+  .reel-credit {gap: 8px;}
+  .reel-credit img {width: 36px; height: 36px;}
+  .reel-credit small {font-size: .66rem;}
+  .reel-credit strong {font-size: 1rem;}
+  .reel-player button {width: 38px; height: 38px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .reel-image {animation: none;}
+}
+

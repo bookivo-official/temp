@@ -1,0 +1,73 @@
+.mast {
+  background: rgb(16 16 19 / 94%);
+  backdrop-filter: blur(18px);
+}
+.logo svg, .tool-grid > a > svg {color: var(--accent);}
+.desktop-nav button {position: relative;}
+.desktop-nav button::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  background: var(--accent);
+  left: 0; right: 0; bottom: 1px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+.desktop-nav button:is(:hover,:focus-visible,[aria-expanded="true"])::after {transform: scaleX(1);}
+.desktop-nav button[aria-expanded="true"] svg {transform: rotate(180deg);}
+.desktop-nav button svg {transition: transform .18s;}
+.desktop-nav button:is(:hover,[aria-expanded="true"]) {text-decoration: none;}
+.mega {animation: panel-enter .18s ease-out;}
+@keyframes panel-enter {from {opacity: 0; transform: translateY(-4px);} to {opacity: 1; transform: translateY(0);}}
+.mega a, .mobile-links > *, .search-results a, .tool-grid > a, .post-card, .collection-row, .filters button, .filters a, .icon-btn {
+  transition: background-color .18s, color .18s, border-color .18s, box-shadow .18s;
+}
+.mega a:is(:hover,:focus-visible), .search-results a:is(:hover,:focus-visible) {box-shadow: inset 0 -2px var(--accent);}
+.filters button:is(:hover,:focus-visible), .filters a:is(:hover,:focus-visible) {border-color: var(--highlight);}
+.light:hover {background: #fff;}
+.outline:hover {color: var(--ink);}
+.btn, .card-image {position: relative; overflow: hidden; isolation: isolate;}
+.btn::after, .card-image::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: -45% auto -45% -50%;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.26), transparent);
+  transform: skewX(-20deg);
+  opacity: 0;
+}
+.btn:is(:hover,:focus-visible):not(:disabled)::after,
+.creator-card:is(:hover,:focus-visible) .card-image::after {animation: studio-shine 700ms ease-out;}
+@keyframes studio-shine {
+  0% {left: -50%; opacity: 0;}
+  15% {opacity: .9;}
+  85% {opacity: .9;}
+  100% {left: 120%; opacity: 0;}
+}
+.creator-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  transition: transform .25s, border-color .25s, box-shadow .25s;
+}
+.creator-card .card-image {border-radius: 11px 11px 0 0;}
+.creator-card .card-info {padding: 17px 18px 20px;}
+.creator-card:is(:hover,:focus-visible) {
+  transform: translateY(-4px);
+  border-color: #b39ccb;
+  box-shadow: 0 9px 26px #09070c7a;
+}
+.creator-card:is(:hover,:focus-visible) img {transform: scale(1.045);}
+.tool-grid > a:is(:hover,:focus-visible), .post-card:is(:hover,:focus-visible) {border-color: var(--accent);}
+.journal-band {background: linear-gradient(112deg, #252029, #18171b 72%);}
+.closing {background: linear-gradient(105deg, #392a48, #221c2a);}
+.filters button, .filters a {font-weight: 500;}
+a.underlink:is(:hover,:focus-visible) {text-decoration-thickness: 2px;}
+@media(prefers-reduced-motion:reduce) {
+  .creator-card:is(:hover,:focus-visible), .creator-card:is(:hover,:focus-visible) img {transform:none;}
+  .btn::after, .card-image::after {display:none;}
+  .mega {animation:none;}
+}
+
