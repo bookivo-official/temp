@@ -1,50 +1,40 @@
-# Studioleaf
+# Patreon public frontend demo
 
-Studioleaf is a locally runnable creator-membership frontend built with React, TypeScript, React Router, and Vite. The five creators, studio photography, posts, prices, and benefits are original demo fixtures.
+This React, TypeScript, and Vite project recreates the audited public marketing and creator journeys. The Patreon name and marks are used with the permission reported by the requester. Creator profiles, posts, dashboard figures, prices and account sessions are illustrative.
 
-## Run locally
+## Run the site
 
-From this directory, using Node.js 22.12 or newer and npm:
+Use Node.js 22.12 or newer. From the extracted project directory, run:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. To serve the production build:
+Open the local address Vite prints. `npm run build` runs TypeScript checks and builds `dist`. `npm run preview` serves that production build. The release ZIP also contains a prebuilt `dist` directory. Static hosting should serve `index.html` for frontend routes such as `/creators/music`.
 
-```sh
-npm run build
-npm run preview
-```
+## Public journeys
 
-The package manifest selects Rollup's official WebAssembly distribution for compatibility with Windows Application Control. The build creates the production output in `dist/`. A static host serving that directory must rewrite frontend routes to `index.html`. Vite's local servers handle this automatically.
-
-## Public routes
-
-| Route | What you can do |
+| Entry | Interaction |
 | --- | --- |
-| `/` | Browse the studio spotlight, filter directory picks, read a journal feature, visit creator tools, or open a studio. |
-| `/discover` | Search by name, discipline, or material. Category and query filters are shareable URL parameters. |
-| `/categories/:slug` | Explore art, sound, music, film, or games studios. |
-| `/studio/:id` | Meet the creator and read recent post previews. |
-| `/studio/:id/posts` and `/studio/:id/posts/:postId` | Read public notes or preview a member post. |
-| `/studio/:id/collections` and `/studio/:id/chats` | Expand a notebook collection or view a preview of a studio discussion. |
-| `/studio/:id/membership` | Compare benefits, activate a local demo tier, or leave it. |
-| `/features/:slug` | Read guides to publishing, community, memberships, collections, discovery (`growth`), or studio letters. |
-| `/pricing`, `/help`, `/journal` | Compare illustrative prices, search help by topic, and browse public studio notes. |
-| `/login`, `/start` | Enter a local visitor session or save and edit a local studio draft. |
+| `/` | Six campaign slides, portrait stories, edge-following arrows, pause and swipe, scroll-down control, creator collage, editorial sections, and closing account links. |
+| Marketing header | Four desktop hover menus, keyboard navigation, rolling labels, expanding search, and mobile navigation. |
+| `/creators/:slug` | Five disciplines with a campaign hero, linked benefit sections and a creator carousel. |
+| `/product/:slug`, `/pricing` | Seven product guides and the illustrative fee plan with a five-choice feature explorer. |
+| `/explore`, `/explore/search` | Discovery, creator suggestions, full search, post search and access filtering. |
+| `/studio/:id`, `/cw/:id` | Creator profile, bio and member options, post previews, collections, chats and local membership choices. |
+| `/create`, `/login` | Sample provider or email entry, local draft, visitor session and account preview carousel. |
+| `/help`, `/journal`, `/collection/:id` | Searchable help topics, studio stories and resource collections. |
+| Footer | Locale dialogs, currency display, privacy choices, policy pages, official social and app-store links. |
 
-## Source and assets
+The earlier Studioleaf demo routes remain available, including `/discover`, `/categories/:slug`, `/features/:slug`, and `/start`. The development package name and local-storage namespace are retained for compatibility. News, official support articles, stores and several company/legal links open their published destinations.
 
-- `src/data.ts` contains the creator records, categories, posts, benefits, prices, feature copy, and help topics.
-- `src/shared.tsx` contains the masthead, mobile drill-down, search dialog, footer, and shared UI.
-- `src/pages.tsx` contains the public pages and local demo flows.
-- `src/style.css` contains responsive layout, keyboard focus and reduced-motion rules.
-- `public/media/` contains six original AI-generated photographs and three silent eight-second MP4 reels made with animated camera moves across those photographs. The leaf mark and icons are original vector artwork.
-- `src/StudioReel.tsx` manages spotlight playback, manual controls, off-screen pausing, and reduced-motion preferences.
-- `src/reel.css` and `src/interactions.css` style the dark hero, shine effects, hover transitions, and keyboard focus states.
-- `review/dark-release/` contains the current desktop and mobile screenshots and a browser walkthrough of the directory-to-membership journey.
+## Editing and media
 
-Demo state uses this browser's local storage. The project has no backend or external asset dependency. Sign-in, studio drafting, and tier activation collect no real credentials or payment details. Conversation pages preview a thread. Local member access is intended for demonstration and provides no server-side authorization.
+- `src/data.ts` contains the fictional creators, posts, membership tiers and editable copy.
+- `src/catalog.ts` contains marketing navigation and anchor destinations.
+- `src/Chrome.tsx`, `StudioReel.tsx`, `Marketing.tsx`, `Experience.tsx` and `pages.tsx` implement the public interface.
+- `public/media/` contains original generated stills and four silent, watermark-free stock clips. See [media credits](MEDIA.md) and [brand and font sources](public/brand/SOURCES.md).
+- `review/editorial-release/` contains the current screenshots, hover recording, test results and comparison notes. Older review directories refer to earlier versions.
 
+Local storage retains demo choices on the current device. Credential verification, live OAuth, payments, gifts, notifications, reports, publication, and creator dashboards require services outside this frontend.

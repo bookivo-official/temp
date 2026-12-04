@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { StudioReel } from "./StudioReel";
+import { tierPrice } from "./Chrome";
 import { Card, Icon, Kicker, Overlay } from "./shared";
 import {
   categories,
@@ -32,107 +32,6 @@ function Filters({
         </button>
       ))}
     </div>
-  );
-}
-function CreatorCTA() {
-  return (
-    <section className="closing">
-      <div className="shell closing-inner">
-        <div>
-          <Kicker>For creators</Kicker>
-          <h2>Open your own studio.</h2>
-          <p>Start with a name, a discipline, and something to share.</p>
-        </div>
-        <Link className="btn light" to="/start">
-          Open a studio
-        </Link>
-      </div>
-    </section>
-  );
-}
-export function Home() {
-  const [cat, setCat] = useState("all");
-  const picks = [creators[1], creators[2], creators[0]];
-  return (
-    <>
-      <StudioReel />
-      <section className="directory-section shell">
-        <div className="section-title">
-          <div>
-            <Kicker>The directory</Kicker>
-            <h2>Explore the studios</h2>
-          </div>
-          <Link className="underlink" to="/discover">
-            View all studios
-          </Link>
-        </div>
-        <Filters active={cat} choose={setCat} />
-        <div className="cards">
-          {(cat === "all" ? picks : findCreators("", cat)).map((c) => (
-            <Card key={c.id} c={c} />
-          ))}
-        </div>
-      </section>
-      <section className="journal-band">
-        <div className="shell journal-grid">
-          <img
-            src={photo(creators[3])}
-            alt={creators[3].alt}
-            width="850"
-            height="620"
-            loading="lazy"
-          />
-          <div>
-            <Kicker>From the studio journal</Kicker>
-            <h2>
-              Waiting for
-              <br />
-              <em>the last bus.</em>
-            </h2>
-            <p>
-              Filmmaker June Park on the forty minutes that changed the opening
-              scene of her short film.
-            </p>
-            <Link className="underlink" to="/studio/june-park/posts/0">
-              Read June’s location diary
-            </Link>
-          </div>
-        </div>
-      </section>
-      <section className="shell tools-section">
-        <Kicker>For the people making it</Kicker>
-        <h2>A studio of your own</h2>
-        <div className="tool-grid">
-          {[
-            [
-              "pen",
-              "Publish your process",
-              "Give your sketches, recordings, and rough cuts a home.",
-              "publishing",
-            ],
-            [
-              "people",
-              "Gather your community",
-              "Make space for members to follow the next experiment.",
-              "community",
-            ],
-            [
-              "book",
-              "Build a membership",
-              "Offer your readers a closer look at the work.",
-              "memberships",
-            ],
-          ].map(([icon, n, t, s]) => (
-            <Link key={s} to={"/features/" + s}>
-              <Icon name={icon} size={28} />
-              <h3>{n}</h3>
-              <p>{t}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-      <CreatorCTA />
-    </>
   );
 }
 export function Discover() {
@@ -230,6 +129,7 @@ function Previews({ c }: { c: Creator }) {
     <div className="post-grid">
       {c.posts.map((p, i) => (
         <Link className="post-card" key={p.title} to={base(c) + "/posts/" + i}>
+          <img className="preview-photo" src={photo(c)} alt="" loading="lazy" />
           <Kicker>{p.type}</Kicker>
           <h3>{p.title}</h3>
           <p>{p.text}</p>
@@ -248,12 +148,14 @@ export function Studio() {
   const [tier, setTier] = useState(() => readSaved("tier-" + id, ""));
   const [confirm, setConfirm] = useState("");
   const [notice, setNotice] = useState("");
+  const [profileDialog, setProfileDialog] = useState("");
   const [collection, setCollection] = useState(false);
   useEffect(() => {
     setTier(readSaved("tier-" + id, ""));
     setNotice("");
     setConfirm("");
     setCollection(false);
+    setProfileDialog("");
   }, [id]);
   if (
     !c ||
@@ -278,22 +180,147 @@ export function Studio() {
   };
   return (
     <>
-      <section className="profile-head">
-        <div className="shell profile-grid">
-          <div>
-            <Kicker>
-              <Link to={"/categories/" + c.category}>{categoryOf(c).name}</Link>{" "}
-              / Independent studio
-            </Kicker>
-            <h1>{c.name}</h1>
-            <p className="lede">{c.tag}</p>
-            <Link className="btn green" to={path + "/membership"}>
-              {tier ? "View your membership" : "Explore memberships"}
+      <section className="profile-top">
+        <img className="profile-cover" src={photo(c)} alt={c.alt} />
+        <div className="shell">
+          <img className="profile-avatar" src={photo(c)} alt="" />
+          <h1>{c.name}</h1>
+          <button
+            className="profile-intro"
+            onClick={() => setProfileDialog("About " + c.name)}
+          >
+            {c.tag} <span>More</span>
+          </button>
+          <div className="profile-actions">
+            <Link className="ed-pill solid" to={path + "/membership"}>
+              {tier ? "Your membership" : "Become a member"}
             </Link>
+            <button
+              className="ed-pill"
+              onClick={() => setProfileDialog("Gift membership")}
+            >
+              Gift membership
+            </button>
+            <button
+              className="ed-pill"
+              aria-label="Member options"
+              aria-expanded={profileDialog === "Member options"}
+              onClick={() => setProfileDialog("Member options")}
+            >
+              •••
+            </button>
           </div>
-          <img src={photo(c)} alt={c.alt} width="800" height="550" />
         </div>
       </section>
+      {profileDialog && (
+        <Overlay title={profileDialog} close={() => setProfileDialog("")}>
+          <div className="dialog-content profile-options">
+            {profileDialog === "Member options" ? (
+              <>
+                {[
+                  "About " + c.name,
+                  "Join for free",
+                  "Share",
+                  "Gift membership",
+                  "Your membership",
+                  "Block this creator",
+                  "Report this creator",
+                ].map((label) => (
+                  <button key={label} onClick={() => setProfileDialog(label)}>
+                    {label} <span>→</span>
+                  </button>
+                ))}
+              </>
+            ) : profileDialog.startsWith("About ") ? (
+              <p>{c.bio}</p>
+            ) : profileDialog === "Share" ? (
+              <>
+                <p>Share this studio page.</p>
+                <label>
+                  Studio link
+                  <input
+                    readOnly
+                    onFocus={(e) => e.currentTarget.select()}
+                    value={window.location.origin + path}
+                  />
+                </label>
+              </>
+            ) : profileDialog === "Your membership" ? (
+              <>
+                <p>{tier || "You haven’t selected a local membership."}</p>
+                <Link
+                  className="btn light"
+                  to={path + "/membership"}
+                  onClick={() => setProfileDialog("")}
+                >
+                  View memberships
+                </Link>
+              </>
+            ) : profileDialog === "Join for free" ? (
+              <>
+                <p>Follow public notes from {c.name} in this browser.</p>
+                <button
+                  className="btn light"
+                  onClick={() => {
+                    save("follow-" + c.id, true);
+                    setProfileDialog("Following " + c.name);
+                  }}
+                >
+                  Follow this studio
+                </button>
+              </>
+            ) : profileDialog.startsWith("Following ") ? (
+              <>
+                <p>This studio is saved to your local follows.</p>
+                <button
+                  className="underlink"
+                  onClick={() => {
+                    save("follow-" + c.id, false);
+                    setProfileDialog("");
+                  }}
+                >
+                  Unfollow
+                </button>
+              </>
+            ) : profileDialog === "Gift membership" ? (
+              <>
+                <p>
+                  Preview the benefits a gift membership could include. Gifting
+                  and checkout are demo-only.
+                </p>
+                <Link
+                  className="btn light"
+                  to={path + "/membership"}
+                  onClick={() => setProfileDialog("")}
+                >
+                  Browse gift tiers
+                </Link>
+              </>
+            ) : (
+              <>
+                <p>
+                  {profileDialog === "Report this creator"
+                    ? "Reports are handled by Patreon’s support team. This demonstration sends no report."
+                    : "Blocking requires a live account. You can leave this creator’s page or return to the studio."}
+                </p>
+                <Link
+                  className="underlink"
+                  to={
+                    profileDialog === "Report this creator"
+                      ? "/help"
+                      : "/explore"
+                  }
+                  onClick={() => setProfileDialog("")}
+                >
+                  {profileDialog === "Report this creator"
+                    ? "Visit help"
+                    : "Back to Explore"}
+                </Link>
+              </>
+            )}
+          </div>
+        </Overlay>
+      )}
       <div className="shell profile-body">
         <nav className="tabs" aria-label="Studio pages">
           {tabs.map((t) => (
@@ -389,7 +416,8 @@ export function Studio() {
             <Kicker>Local membership demo</Kicker>
             <h2>Choose your place in the studio</h2>
             <p className="lede">
-              Preview a tier on this device. No payment details are needed.
+              Preview a tier on this device. Prices are illustrative, including
+              currency conversions.
             </p>
             <p role="status">{notice}</p>
             <div className="tier-grid">
@@ -397,7 +425,7 @@ export function Studio() {
                 <article key={t.name}>
                   <h3>{t.name}</h3>
                   <div className="price">
-                    ${t.price}
+                    {tierPrice(t.price)}
                     <small> / month</small>
                   </div>
                   <p>{t.benefit}</p>
@@ -489,64 +517,6 @@ export function Feature() {
     </>
   );
 }
-export function Pricing() {
-  return (
-    <div className="shell page-space">
-      <Kicker>Studioleaf pricing</Kicker>
-      <h1>A place to start.</h1>
-      <p className="lede">
-        Explore a free studio draft and preview the monthly tiers a creator can
-        offer. All prices on Studioleaf are illustrative.
-      </p>
-      <div className="tier-grid pricing">
-        <article>
-          <Kicker>For creators</Kicker>
-          <h2>Studio draft</h2>
-          <div className="price">Free</div>
-          <p>
-            Choose your name and discipline, then preview your page on this
-            device.
-          </p>
-          <Link className="btn green" to="/start">
-            Create a draft
-          </Link>
-        </article>
-        <article id="memberships">
-          <Kicker>For members</Kicker>
-          <h2>Studio memberships</h2>
-          <div className="price">
-            From $3<small> / month</small>
-          </div>
-          <p>
-            Each creator sets their own tiers. Compare the monthly price and
-            included work before trying a local membership.
-          </p>
-          <Link className="btn outline" to="/discover">
-            Compare studios
-          </Link>
-        </article>
-      </div>
-      <section className="faq">
-        <h2>Pricing questions</h2>
-        {[
-          [
-            "Will I be charged?",
-            "No. Activating a tier records a local demo selection in this browser.",
-          ],
-          [
-            "What does a tier include?",
-            "Each studio lists its own benefits alongside its monthly price, including notes, workshops, and access to its archive.",
-          ],
-        ].map(([q, a]) => (
-          <details key={q}>
-            <summary>{q}</summary>
-            <p>{a}</p>
-          </details>
-        ))}
-      </section>
-    </div>
-  );
-}
 export function Help() {
   const [q, setQ] = useState("");
   const [topic, setTopic] = useState(
@@ -564,7 +534,7 @@ export function Help() {
   return (
     <div className="shell page-space">
       <Kicker>Resources</Kicker>
-      <h1>Studioleaf help desk</h1>
+      <h1>Let’s get you help</h1>
       <p className="lede">
         Find an answer about visiting, joining, or opening a studio.
       </p>

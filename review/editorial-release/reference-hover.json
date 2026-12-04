@@ -1,0 +1,38 @@
+[
+  {
+    "site": "reference",
+    "name": "Creators",
+    "hover": true,
+    "color": "rgb(255, 255, 255)",
+    "background": "rgba(0, 0, 0, 0)",
+    "transition": "0.25s",
+    "expanded": null
+  },
+  {
+    "site": "reference",
+    "name": "Features",
+    "hover": true,
+    "color": "rgb(255, 255, 255)",
+    "background": "rgba(0, 0, 0, 0)",
+    "transition": "0.25s",
+    "expanded": null
+  },
+  {
+    "site": "reference",
+    "name": "Pricing",
+    "hover": true,
+    "color": "rgb(255, 255, 255)",
+    "background": "rgba(0, 0, 0, 0)",
+    "transition": "0.25s",
+    "expanded": null
+  },
+  {
+    "site": "reference",
+    "name": "Resources",
+    "hover": true,
+    "color": "rgb(255, 255, 255)",
+    "background": "rgba(0, 0, 0, 0)",
+    "transition": "0.25s",
+    "expanded": null
+  }
+]
