@@ -1,3 +1,4 @@
+import { assetRoot } from "./paths";
 import { RollLabel } from "./shared";
 import { useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -25,7 +26,7 @@ export function EndCard() {
     <section className="ed-end">
       <Portrait i={3} />
       <div>
-        <img src="/brand/patreon-logomark.svg" alt="" />
+        <img src={assetRoot + "brand/patreon-logomark.svg"} alt="" />
         <h2>Your world to create</h2>
         <Link className="ed-pill solid" to="/create">
           <RollLabel>Get started</RollLabel>
@@ -119,7 +120,7 @@ function CreatorCollage() {
             to={to ?? "/studio/" + creators[i].id}
           >
             {image ? (
-              <img src={"/media/" + image + ".webp"} alt="" loading="lazy" />
+              <img src={assetRoot + "media/" + image + ".webp"} alt="" loading="lazy" />
             ) : (
               <Portrait i={i} />
             )}

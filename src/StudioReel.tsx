@@ -1,3 +1,4 @@
+import { assetRoot } from "./paths";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -72,7 +73,7 @@ export function StudioReel() {
   const current = campaigns[index];
   const [edge, setEdge] = useState({ side: "", y: 0 });
   const poster =
-    "/media/" + current.key + (current.video ? "-poster" : "") + ".webp";
+    assetRoot + "media/" + current.key + (current.video ? "-poster" : "") + ".webp";
   const touch = useRef<number | null>(null);
 
   function select(next: number) {
@@ -170,7 +171,7 @@ export function StudioReel() {
             playsInline
             preload={intent ? "auto" : "none"}
             poster={poster}
-            src={"/media/" + current.key + "-studio.mp4"}
+            src={assetRoot + "media/" + current.key + "-studio.mp4"}
             aria-hidden="true"
             tabIndex={-1}
             onTimeUpdate={(e) => {
@@ -192,7 +193,7 @@ export function StudioReel() {
         </h1>
         <Link className="campaign-story" to={current.to}>
           <img
-            src={"/media/" + current.avatar + ".webp"}
+            src={assetRoot + "media/" + current.avatar + ".webp"}
             width="64"
             height="64"
             alt=""

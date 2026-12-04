@@ -241,7 +241,7 @@ export function Studio() {
                   <input
                     readOnly
                     onFocus={(e) => e.currentTarget.select()}
-                    value={window.location.origin + path}
+                    value={new URL(import.meta.env.BASE_URL + path.slice(1), window.location.origin).href}
                   />
                 </label>
               </>

@@ -1,3 +1,4 @@
+import { assetRoot } from "./paths";
 export type Category = {
   slug: string;
   name: string;
@@ -249,7 +250,7 @@ export const creators: Creator[] = [
 ];
 export const categoryOf = (c: Creator) =>
   categories.find((cat) => cat.slug === c.category)!;
-export const photo = (c: Creator) => "/media/" + c.image + ".webp";
+export const photo = (c: Creator) => assetRoot + "media/" + c.image + ".webp";
 export function findCreators(query: string, category = "all") {
   const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   return creators.filter(

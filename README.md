@@ -13,6 +13,10 @@ npm run dev
 
 Open the local address Vite prints. `npm run build` runs TypeScript checks and builds `dist`. `npm run preview` serves that production build. The release ZIP also contains a prebuilt `dist` directory. Static hosting should serve `index.html` for frontend routes such as `/creators/music`.
 
+## GitHub Pages
+
+GitHub Pages serves the repository root on the main branch at `/temp/`. Run `npm run build:pages` after changing the frontend and commit the regenerated root `index.html`, `404.html`, and `assets/` bundle alongside the source. The Vite development entry lives in `src/index.html`. Pages uses `public/` for the site media and fonts. The fallback starts the client router when a visitor opens a saved nested URL directly. The ordinary `npm run build` still produces a standalone root-hosted `dist/` directory.
+
 ## Public journeys
 
 | Entry | Interaction |
